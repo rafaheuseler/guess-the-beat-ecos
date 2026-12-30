@@ -1,0 +1,128 @@
+/* A passarela ocupa o espaço livre acima da mesa de ritmo. */
+.play{overflow-x:hidden;background:#061420}
+.play main{width:100%;min-height:100dvh;padding:0;display:flex;flex-direction:column;overflow:hidden;background:none}
+.play canvas{width:100%;left:0;transform:none;top:0}
+.stage{position:relative;flex:1;min-height:300px}
+.hud{position:absolute;top:5%;left:4%;text-shadow:2px 3px #02121c,0 0 10px #03131b}
+.hud h2{font-size:clamp(30px,3vw,48px)}
+.hud .small{font-size:clamp(18px,1.7vw,25px);color:var(--mint)}
+#pause{position:absolute;right:3%;top:5%;background:#06121bcc;border-color:#699596}
+.speech{position:absolute;bottom:calc(35% + 30px);right:58%;width:max-content;max-width:min(37%,375px);background:#fff4d5;color:#0b2431;padding:10px 16px;font:24px/1.04 Jersey;filter:drop-shadow(0 4px 0 #041420) drop-shadow(3px 0 #041420) drop-shadow(-3px 0 #041420) drop-shadow(0 -3px #041420);animation:pop .32s ease-out both}
+.speech:after{content:'';position:absolute;right:9%;top:100%;border:8px solid transparent;border-top:12px solid #fff4d5;border-right-color:#fff4d5}
+.options{display:grid;gap:10px}.options button{width:100%}
+.play .deck{flex:none;position:relative;margin:0 auto;width:min(100%,1180px);padding:16px clamp(20px,3vw,56px) 14px;border:0;border-top:5px solid #496979;background:linear-gradient(90deg,#152e3b 0 1%,#294756 1% 1.4%,#152e3b 1.4% 98.6%,#294756 98.6% 99%,#152e3b 99%);box-shadow:0 -5px #091621,0 -8px #345665,inset 0 3px #223c4a;transition:transform .44s ease-in,opacity .35s;animation:rise .5s ease-out}
+.play main:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#06131e 0 22px,#0d2230 22px 30px,#193345 30px 35px,#0d2434 35px 46px)}
+.deck:before,.deck:after{content:"";position:absolute;top:-9px;left:3%;width:11%;height:7px;background:repeating-linear-gradient(120deg,#e2a048 0 8px,#0a1821 8px 16px)}
+.deck:after{left:auto;right:3%}
+.deck button{border-radius:0;font-size:23px;min-height:40px;padding:7px 14px}
+.deck .transport{gap:9px}
+.transport #compare{min-width:145px}
+.deck .grid{margin:12px 0 10px;padding:10px 14px 14px;gap:6px;grid-template-columns:150px repeat(var(--n),1fr);background:#061825;border-bottom:2px solid #3d5b6a;box-shadow:inset 0 3px #031019}
+.deck .pad{min-height:clamp(38px,6vh,62px);padding:0}
+.deck.tracks-4 .pad,.deck.tracks-5 .pad{min-height:clamp(30px,4.7vh,49px)}
+.deck .label{padding:0;min-height:26px}
+.deck .solo{min-width:38px;font-size:17px;min-height:27px;padding:0 3px}
+.deck .readout{position:absolute;bottom:14px;left:26%;width:49%;height:47px;display:flex;align-items:center;justify-content:center;text-align:center;color:#9cebd6;font:20px/1.05 Jersey;margin:0;padding:2px 8px;background:#081f28;box-shadow:inset 0 3px #04141c,0 2px #294954}
+.deck .actions{min-height:48px;gap:6px}
+.deck .actions .primary{font-size:27px;min-height:48px}
+.deck .actions .square{padding:5px;min-width:39px}
+#enter{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);font-size:32px;white-space:nowrap}
+.intro .deck,.leaving .deck{transform:translateY(105%);pointer-events:none;opacity:0;animation:none}
+.intro .speech{max-width:min(45%,375px);right:43%}
+.leaving .speech{right:30%;bottom:60%}
+.leaving #pause{display:none}
+@keyframes rise{from{transform:translateY(70%)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){
+.deck .readout{position:static;width:100%;height:auto;min-height:32px;font-size:19px;margin-bottom:6px}
+.deck .grid{grid-template-columns:128px repeat(var(--n),1fr);gap:4px}
+.deck .label{font-size:20px}
+.speech{font-size:21px}
+}
+@media(min-width:1001px) and (max-height:740px){
+.stage{min-height:260px}.play .deck{padding-top:9px;padding-bottom:8px}.deck .grid{margin:7px 0;padding:6px 12px 9px;gap:4px}.deck .readout{bottom:9px}
+}
+@media(max-width:699px){
+.stage{min-height:308px}
+.hud{top:18px;left:6%}.hud h2{font-size:28px}#pause{top:16px;right:6%;min-width:38px;min-height:38px;padding:6px}
+.speech,.intro .speech{font-size:20px;max-width:62%;left:6%;right:auto;bottom:43%;padding:8px 11px}.speech:after{right:47%}
+.intro .speech{max-width:84%}
+.play .deck{padding:10px 8px}.deck .grid{grid-template-columns:94px repeat(var(--n),1fr);padding:5px 1px;gap:3px;margin:8px 0}
+.deck .transport{display:grid;grid-template-columns:1fr 1.42fr 1.19fr 44px;gap:4px}.transport #compare{min-width:0}
+.deck button{font-size:19px;min-height:39px;padding:6px 2px;white-space:nowrap}.deck .label{font-size:18px}.deck .solo{min-width:34px;font-size:16px}.deck .actions .primary{min-width:115px;min-height:42px;font-size:21px}
+.deck .grid.long{grid-template-columns:repeat(16,1fr);gap:3px}
+.deck .grid.long .row{width:107px;justify-content:space-between}.deck .grid.long .solo{min-height:22px}
+.deck .grid.long .pad{min-height:30px}
+.deck .readout{font-size:18px;min-height:38px}.deck .actions{min-height:40px}
+.home:has(.end){justify-content:flex-start;padding-top:53dvh}
+}
+@media(max-width:385px){.transport svg{display:none}.deck .transport button{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.play .deck canvas.hardware{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:none;image-rendering:pixelated}
+.deck>:not(.hardware){opacity:0}
+.play .deck{background:#213744}
+.play .stage .speech{bottom:calc(39% + 25px);animation-delay:.8s}
+.intro .stage .speech{right:57%}
+.leaving .stage .speech{animation:none;bottom:62%;right:31%}
+.leaving .stage .speech:after{display:none}
+.leaving .stage{opacity:0;transition:opacity .32s 1.31s}
+.play:has(.leaving) .deck{opacity:0;transform:translateY(105%)}
+@media(max-width:699px){
+.play .stage .speech{bottom:44%;right:auto;left:6%;max-width:60%}
+.intro .stage .speech{max-width:84%}
+}
+@media(max-width:699px) and (max-height:750px) and (orientation:portrait){
+.stage{min-height:244px}.play .stage .speech{font-size:17px;padding:5px 8px;bottom:42%}.hud h2{font-size:24px}.hud{top:12px}.hud .small{font-size:16px}
+.deck .grid.long .pad{min-height:23px}.deck .grid.long .row button{min-height:19px}.deck .grid.long{gap:2px}.play .deck{padding:6px}.deck .readout{min-height:32px}.deck button{min-height:32px}
+}
+@media(max-height:530px) and (orientation:landscape){
+.play main{min-height:100dvh}.stage{min-height:187px}.play .stage .speech{font-size:17px;bottom:41%;max-width:43%;padding:4px 8px;right:58%;left:auto}.hud{top:8px}.hud h2{font-size:22px}.hud .small{font-size:15px}
+.play .deck{padding:5px 10px}.deck .grid,.deck .grid.long{grid-template-columns:94px repeat(var(--n),1fr);padding:2px;gap:2px;margin:5px 0}
+.deck .grid.long .row{grid-column:auto;width:auto}.deck .grid.long .empty{display:block}
+.deck .grid .pad,.deck .grid.long .pad{min-height:23px}.deck button,.deck .actions .primary{min-height:28px;padding:1px 3px}.deck .actions{min-height:30px}.deck .readout{min-height:24px;margin:0 0 2px}
+.deck .label{font-size:17px}.deck .label svg{display:none}.deck .row{gap:2px}.deck .grid .row button{min-height:22px;padding:0;min-width:30px}.deck .solo{width:31px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.play .stage .speech{animation:none}}
+body.play{height:100dvh;overflow:hidden}
+@media(max-height:530px) and (orientation:landscape){
+.play .stage .speech:after{right:8%}.play .stage .speech,.intro .stage .speech{right:58%;left:auto;max-width:38%;bottom:46%;font-size:17px}
+.play .intro .stage .speech{right:37%;max-width:56%;bottom:40%}
+.deck .readout{position:absolute;bottom:5px;left:32%;width:39%;height:32px;font-size:16px;margin:0}
+.deck .actions button{flex:0 0 42px}.deck .actions #hint{flex-basis:63px}.deck .actions .primary{min-width:130px}
+.deck .actions{min-height:32px}.deck .grid .pad,.deck .grid.long .pad{min-height:21px}.deck .grid{gap:2px}
+}
+@media(min-width:1001px) and (max-height:660px){.play .stage .speech{font-size:21px;padding:6px 12px}.hud h2{font-size:30px}.hud{top:8px}}
+.play main:before{content:none}
+@media(max-width:699px) and (max-height:750px) and (orientation:portrait){.deck .readout{height:38px;overflow:hidden}}
+@media(max-height:530px) and (orientation:landscape){.deck .readout{height:34px;overflow:hidden}.deck .grid .row{width:auto;min-width:0}.deck .grid .label{font-size:16px}}
+
+[hidden],.zoom{display:none!important}
+.paused *{animation-play-state:paused!important}
+.intro .stage .speech{animation:none;max-width:39%}
+dialog output{color:var(--mint);float:right}
+@media(max-width:699px) and (orientation:portrait){
+ .play .intro .stage .speech{max-width:86%;left:7%;right:auto}
+ .deck .grid.long .row{width:100%;justify-content:flex-start;gap:6px}
+ .deck .long .label{min-width:68px;justify-content:flex-start}
+ .deck .long .solo{min-width:43px;min-height:25px}
+ .zoom{display:flex!important;gap:4px;margin-left:auto}
+ .deck .zoom button{min-height:24px;font-size:17px;padding:2px;min-width:45px}
+ .deck .grid.long.zoomed{grid-template-columns:repeat(8,1fr)}
+ .deck .zoomed .pad{min-height:33px}
+}
+@media(prefers-reduced-motion:reduce){
+ .leaving .stage{opacity:1}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .play .intro .stage .speech{max-width:55%}
+ .deck .grid .row .solo{min-width:34px}
+}
+dialog:has(#vol) label{font:23px Jersey}
+dialog:has(#vol) input{appearance:none;width:100%;height:21px;background:repeating-linear-gradient(90deg,#244557 0 8px,#0b1d29 8px 11px);border:3px solid #071622;outline-offset:3px;margin:7px 0}
+dialog:has(#vol) input::-webkit-slider-thumb{appearance:none;width:18px;height:27px;background:linear-gradient(#ffdd81 0 15%,#ffbd52 15% 40%,#8c4521 40% 55%,#ffbd52 55% 83%,#bf712a 83%);border:2px solid #0c1b21}
+@media(max-width:699px) and (orientation:portrait){.play main:not(.intro):not(.leaving) .stage .speech{bottom:49%}}
+@media(max-height:530px) and (orientation:landscape){.play main:not(.intro):not(.leaving) .stage .speech{bottom:49%;font-size:16px}.play .stage .speech:after{border-width:6px}}
+@media(min-width:1001px) and (min-height:660px){
+ .play main:not(.leaving):has(.tracks-5) .stage .speech{bottom:calc(39% + 43px)}
+}

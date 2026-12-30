@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061521">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guess The Beat">
+<link rel="apple-touch-icon" href="nilo-180.png">
+<link rel="manifest" href="app.webmanifest">
+<title>Guess the Beat</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="station.css"><link rel="icon" href="assets/nilo.ico"><body><canvas aria-hidden="true"></canvas><audio preload="auto" src="assets/farol.wav" loop></audio>
+<audio id="bis4" preload="auto" src="assets/farol-4.wav"></audio>
+<audio id="bis6" preload="auto" src="assets/farol-6.wav"></audio>
+<audio id="bis8" preload="auto" src="assets/farol-8.wav"></audio>
+<audio id="victory" preload="auto" src="assets/farol-saida.wav"></audio>
+<audio id="pauseScore" preload="metadata" src="assets/mare-loop.wav" loop></audio>
+<audio id="rewardScore" preload="metadata" src="assets/sinal-de-volta.wav" loop></audio>
+<audio id="finaleScore" preload="metadata" src="assets/vitoria-ascensao.wav"></audio>
+<main></main><dialog></dialog>
+<link rel="stylesheet" href="adventure.css">
+<link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="tutorial.css">
+<script src="levels.js"></script>
+<script src="cinematic.js"></script>
+<script src="audio.js"></script>
+<script src="menu-sfx.js"></script>
+<script src="art.js"></script>
+<script src="world.js"></script>
+<script src="performance.js"></script>
+<script src="film-art.js"></script>
+<script src="console.js"></script>
+<script src="game.js"></script>
+<script src="story-score.js"></script>
+<script src="progression.js"></script>
+<script src="session.js"></script>
+<script src="powers.js"></script>
+<script src="passage.js"></script><script src="journey.js"></script>
+<script src="type.js"></script><script src="intro.js"></script><script src="tutorial.js"></script><script src="controls.js"></script>
+
+<script>
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.error)
+ navigator.serviceWorker.ready.then(()=>{
+  if(sessionStorage.gtbOffline)return
+  sessionStorage.gtbOffline='1'
+  const msg=document.createElement('div')
+  msg.setAttribute('role','status')
+  msg.textContent='Pronto para jogar offline'
+  msg.style.cssText='position:fixed;z-index:99999;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#061521;color:#86f2db;padding:6px 12px;border-radius:10px;white-space:nowrap;pointer-events:none'
+  document.body.append(msg)
+  setTimeout(()=>msg.remove(),2500)
+ })
+}
+</script></body></html>
+

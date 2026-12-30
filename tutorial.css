@@ -1,0 +1,48 @@
+/* A camada acompanha a geometria real da mesa e deixa os toques passarem. */
+.play .deck .lesson:not(:empty){
+ position:absolute;inset:0;max-width:none;opacity:1;pointer-events:none;z-index:2;
+ border:0;box-shadow:none;background:none;padding:0;--ink:#ffda79;
+ font:clamp(18px,2vw,24px)/1 Jersey;color:var(--ink)
+}
+.coachText{
+ position:absolute;bottom:calc(100% + 13px);left:clamp(min(155px,50%),var(--center),max(50%,100% - 155px));
+ transform:translateX(-50%);display:flex;gap:7px;align-items:center;white-space:nowrap;
+ background:#061b27;color:#fff4db;border:2px solid var(--ink);
+ padding:6px 10px;box-shadow:0 0 0 3px #06121a,0 5px 0 #05101a
+}
+.coachText svg{color:var(--ink);width:1em;height:1em}
+.coachText span:first-child{color:#83ffcb}.coachText span+span{color:#ff9991;margin-left:14px}
+.coachRow,.coachTime,.coachKey{position:absolute}
+.coachRow{background:color-mix(in srgb,var(--ink) 17%,transparent);border-right:3px solid}
+.coachTime{box-shadow:inset 0 2px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.coachKey{
+ display:grid;place-items:center;box-shadow:inset 0 0 0 3px,0 0 9px;
+ background:color-mix(in srgb,var(--ink) 16%,transparent);
+ font:clamp(21px,4vh,32px)/1 Jersey;text-shadow:1px 2px 0 #05101a
+}
+[data-phase=erase] .coachKey{background:#57252be8;color:#fff1e6;box-shadow:inset 0 0 0 3px var(--ink)}
+[data-phase=check] :is(.coachKey,.coachRow,.coachTime),
+:is([data-phase=ready],[data-phase=powers]) :is(.coachRow,.coachTime),
+[data-phase=listen]:not(.sounding) :is(.coachKey,.coachRow,.coachTime){display:none}
+:is([data-phase=ready],[data-phase=powers]) .coachKey{background:none}
+.powerTip{
+ --ink:#ffda79;position:static;transform:none;white-space:normal;
+ margin:12px 0 16px;font:21px/1.05 Jersey;justify-content:space-between
+}
+.powerTip button{font:20px/1 Jersey;padding:6px 10px;min-height:38px;color:var(--ink)}
+.item .coachTarget{position:relative;outline:2px solid #ffda79;outline-offset:2px;--ink:#ffda79}
+:is([data-phase=ready],[data-phase=powers]) .coachKey:before,.coachTarget:before{
+ content:"";position:absolute;bottom:100%;left:50%;margin-left:-7px;width:14px;height:11px;
+ background:var(--ink);clip-path:polygon(0 0,100% 0,100% 33%,75% 33%,75% 66%,62% 66%,62% 100%,38% 100%,38% 66%,25% 66%,25% 33%,0 33%)
+}
+@media(prefers-reduced-motion:no-preference){
+ :is([data-phase=ready],[data-phase=powers]) .coachKey:before,.coachTarget:before{animation:coachTap .6s ease-in-out alternate infinite}
+ .lesson:is([data-phase=add],[data-phase=erase]) .coachKey{animation:coachPulse .65s ease-in-out alternate infinite}
+ .lesson:is([data-phase=add],[data-phase=erase]) :is(.coachText,.coachRow,.coachTime,.coachKey){transition:left .18s ease-out,top .18s ease-out}
+}
+@keyframes coachTap{to{transform:translateY(-4px)}}
+@keyframes coachPulse{to{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 2px #fff4db,0 0 14px var(--ink)}}
+@media(max-height:530px),(max-width:699px){
+ .coachText{padding:3px 6px;bottom:calc(100% + 10px);font-size:17px}
+ .coachKey{box-shadow:inset 0 0 0 2px,0 0 6px}
+}
